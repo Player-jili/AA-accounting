@@ -1,0 +1,60 @@
+// uniCloud-alipay\database\user.schema.json
+{
+  "bsonType": "object",
+  "required": ["openid"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "openid": {
+      "bsonType": "string",
+      "description": "微信openid",
+      "label": "OpenID"
+    },
+    "nickname": {
+      "bsonType": "string",
+      "description": "用户昵称",
+      "label": "昵称",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "avatar": {
+      "bsonType": "string",
+      "description": "用户头像URL（云存储地址）",
+      "label": "头像",
+      "format": "url"
+    },
+    "avatarFileId": {
+      "bsonType": "string",
+      "description": "云存储文件ID",
+      "label": "头像文件ID"
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    },
+    "lastLoginAt": {
+      "bsonType": "timestamp",
+      "description": "最后登录时间"
+    }
+  },
+  "indexes": [
+    {
+      "name": "openid_1",
+      "key": {
+        "openid": 1
+      },
+      "unique": true
+    }
+  ]
+}

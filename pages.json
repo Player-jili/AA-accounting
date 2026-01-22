@@ -1,0 +1,53 @@
+{
+	"pages": [
+    {
+		"path": "pages/index/index",
+		"style": {
+			"navigationBarTitleText": "AA算账"
+		}
+	},
+	{
+		"path": "pages/create-activity/create-activity",
+		"style": {
+			"navigationBarTitleText": "创建活动"
+		}
+	},
+	{
+		"path": "pages/activity/activity",
+		"style": {
+			"navigationBarTitleText": "活动信息"
+		}
+	},
+	{
+		"path": "pages/edit-project/edit-project",
+		"style": {
+			"navigationBarTitleText": "活动向明"
+		}
+	},
+	{
+		"path": "pages/activity-detail/activity-detail",
+		"style": {
+			"navigationBarTitleText": "活动详情"
+		}
+	},
+	{
+		"path": "pages/join-activity/join-activity",
+		"style": {
+			"navigationBarTitleText": "加入活动"
+		}
+	},
+	{
+		"path": "pages/user-info/user-info",
+		"style": {
+			"navigationBarTitleText": "用户信息"
+		}
+	}
+  ],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

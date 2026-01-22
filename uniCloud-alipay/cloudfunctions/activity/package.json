@@ -1,0 +1,7 @@
+{
+  "name": "activity",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

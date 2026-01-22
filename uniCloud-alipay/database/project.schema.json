@@ -1,0 +1,88 @@
+// uniCloud-alipay\database\project.schema.json
+{
+  "bsonType": "object",
+  "required": ["activityId", "name", "amount", "payerId"],
+  "properties": {
+    "_id": {
+      "description": "项目ID"
+    },
+    "activityId": {
+      "bsonType": "string",
+      "description": "所属活动ID",
+      "foreignKey": "activity._id"
+    },
+    "name": {
+      "bsonType": "string",
+      "description": "项目名称",
+      "label": "项目名称",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "amount": {
+      "bsonType": "double",
+      "description": "项目金额",
+      "label": "金额",
+      "minimum": 0
+    },
+    "payerId": {
+      "bsonType": "string",
+      "description": "付款人ID（activity_member._id）",
+      "foreignKey": "activity_member._id"
+    },
+    "participantIds": {
+      "bsonType": "array",
+      "description": "参与人ID数组",
+      "items": {
+        "bsonType": "string",
+        "foreignKey": "activity_member._id"
+      }
+    },
+    "createdBy": {
+      "bsonType": "string",
+      "description": "创建者用户ID",
+      "foreignKey": "user._id"
+    },
+    "isActive": {
+      "bsonType": "bool",
+      "description": "项目是否有效（用于软删除）",
+      "label": "有效",
+      "defaultValue": true
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "activityId_createdAt",
+      "key": {
+        "activityId": 1,
+        "createdAt": -1
+      }
+    },
+    {
+      "name": "activityId_isActive",
+      "key": {
+        "activityId": 1,
+        "isActive": 1
+      }
+    },
+    {
+      "name": "payerId",
+      "key": {
+        "payerId": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "project",
+  "dependencies": {},
+  "extensions": {
+    "uni-cloud-jql": {}
+  }
+}

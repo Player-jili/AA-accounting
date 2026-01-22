@@ -1,0 +1,57 @@
+// uniCloud-alipay\database\user_expense.schema.json
+{
+  "bsonType": "object",
+  "required": ["activityId", "userId"],
+  "properties": {
+    "_id": {
+      "description": "统计ID"
+    },
+    "activityId": {
+      "bsonType": "string",
+      "description": "活动ID",
+      "foreignKey": "activity._id"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "用户ID",
+      "foreignKey": "user._id"
+    },
+    "totalPaid": {
+      "bsonType": "double",
+      "description": "总共支付金额",
+      "label": "总支付",
+      "minimum": 0,
+      "defaultValue": 0
+    },
+    "totalShared": {
+      "bsonType": "double",
+      "description": "总共应分摊金额",
+      "label": "总分摊",
+      "minimum": 0,
+      "defaultValue": 0
+    },
+    "netAmount": {
+      "bsonType": "double",
+      "description": "净额（正数表示应收，负数表示应付）",
+      "label": "净额",
+      "defaultValue": 0
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "activityId_userId",
+      "key": {
+        "activityId": 1,
+        "userId": 1
+      },
+      "unique": true
+    }
+  ]
+}

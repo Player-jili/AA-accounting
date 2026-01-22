@@ -1,0 +1,110 @@
+// uniCloud-alipay\database\activity.schema.json
+{
+  "bsonType": "object",
+  "required": ["name", "creatorId", "status"],
+  "properties": {
+    "_id": {
+      "description": "活动ID，系统自动生成"
+    },
+    "name": {
+      "bsonType": "string",
+      "description": "活动名称",
+      "label": "活动名称",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "creatorId": {
+      "bsonType": "string",
+      "description": "创建者用户ID",
+      "foreignKey": "user._id"
+    },
+    "status": {
+      "bsonType": "int",
+      "description": "活动状态：1-进行中，2-已结束",
+      "label": "活动状态",
+      "enum": [1, 2],
+      "defaultValue": 1
+    },
+    "isSettled": {
+      "bsonType": "bool",
+      "description": "是否已结算",
+      "label": "已结算",
+      "defaultValue": false
+    },
+    "settledAt": {
+      "bsonType": "timestamp",
+      "description": "结算时间",
+      "label": "结算时间"
+    },
+    "totalAmount": {
+      "bsonType": "double",
+      "description": "活动总消费金额",
+      "label": "总消费金额",
+      "minimum": 0,
+      "defaultValue": 0
+    },
+    "endTime": {
+      "bsonType": "timestamp",
+      "description": "活动结束时间",
+      "label": "结束时间"
+    },
+    "memberCount": {
+      "bsonType": "int",
+      "description": "参与人数",
+      "label": "参与人数",
+      "minimum": 1,
+      "defaultValue": 1
+    },
+    "projectCount": {
+      "bsonType": "int",
+      "description": "活动项目数",
+      "label": "项目数",
+      "minimum": 0,
+      "defaultValue": 0
+    },
+    "createdAt": {
+      "bsonType": "timestamp",
+      "description": "创建时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    },
+    "updatedAt": {
+      "bsonType": "timestamp",
+      "description": "更新时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "name": "creatorId_status_createdAt",
+      "key": {
+        "creatorId": 1,
+        "status": 1,
+        "createdAt": -1
+      }
+    },
+    {
+      "name": "name_text",
+      "key": {
+        "name": "text"
+      }
+    },
+    {
+      "name": "status_isSettled_updatedAt",
+      "key": {
+        "status": 1,
+        "isSettled": 1,
+        "updatedAt": -1
+      }
+    }
+  ],
+  "permission": {
+      "read": "auth.uid != null",  // 登录用户可读
+      "create": "auth.uid != null", // 登录用户可创建
+      "update": "doc.creatorId == auth.uid", // 只能修改自己创建的活动
+      "delete": "doc.creatorId == auth.uid"  // 只能删除自己创建的活动
+    }
+}

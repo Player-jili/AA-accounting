@@ -1,0 +1,115 @@
+{
+  "bsonType": "object",
+  "required": ["activityId"],
+  "properties": {
+    "_id": {
+      "description": "成员记录ID"
+    },
+    "activityId": {
+      "bsonType": "string",
+      "description": "活动ID",
+      "foreignKey": "activity._id"
+    },
+    "userId": {
+      "bsonType": "string",
+      "description": "用户ID",
+      "foreignKey": "user._id"
+    },
+    "nickname": {
+      "bsonType": "string",
+      "description": "成员在活动中的昵称",
+      "label": "昵称",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "avatar": {
+      "bsonType": "string",
+      "description": "成员头像",
+      "label": "头像",
+      "format": "url"
+    },
+    "isCreator": {
+      "bsonType": "bool",
+      "description": "是否是创建者",
+      "label": "创建者",
+      "defaultValue": false
+    },
+    "memberStatus": {
+      "bsonType": "int",
+      "description": "成员状态：0-预设未认领，1-已认领，2-已退出，3-被移除",
+      "label": "成员状态",
+      "enum": [0, 1, 2, 3],
+      "defaultValue": 0
+    },
+    "presetNickname": {
+      "bsonType": "string",
+      "description": "预设昵称（用于未认领时显示）",
+      "label": "预设昵称"
+    },
+    "presetAvatar": {
+      "bsonType": "string",
+      "description": "预设头像",
+      "label": "预设头像",
+      "format": "url"
+    },
+    "personalAmount": {
+      "bsonType": "double",
+      "description": "个人消费金额",
+      "label": "个人消费",
+      "minimum": 0,
+      "defaultValue": 0
+    },
+    "isHidden": {
+      "bsonType": "bool",
+      "description": "是否对当前用户隐藏/删除",
+      "label": "已隐藏",
+      "defaultValue": false
+    },
+    "hiddenAt": {
+      "bsonType": "timestamp",
+      "description": "隐藏时间"
+    },
+    "joinedAt": {
+      "bsonType": "timestamp",
+      "description": "加入时间",
+      "defaultValue": {
+        "$env": "now"
+      }
+    },
+    "lastActiveAt": {
+      "bsonType": "timestamp",
+      "description": "最后活动时间"
+    }
+  },
+  "indexes": [
+    {
+      "name": "activityId_userId",
+      "key": {
+        "activityId": 1,
+        "userId": 1
+      },
+      "unique": true
+    },
+    {
+      "name": "userId_joinedAt",
+      "key": {
+        "userId": 1,
+        "joinedAt": -1
+      }
+    },
+    {
+      "name": "activityId_isHidden",
+      "key": {
+        "activityId": 1,
+        "isHidden": 1
+      }
+    },
+    {
+      "name": "activityId_memberStatus",
+      "key": {
+        "activityId": 1,
+        "memberStatus": 1
+      }
+    }
+  ]
+}
